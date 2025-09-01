@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Laberinto Digital: Cuida tu Salud Mental</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background-color: #4A90E2;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 3em;
+            letter-spacing: 1px;
+        }
+        header p {
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+        nav {
+            background-color: #3C7DCF;
+            padding: 10px 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #A7D7FF;
+        }
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e0e6ed;
+        }
+        section:last-of-type {
+            border-bottom: none;
+        }
+        h2 {
+            color: #4A90E2;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #4A90E2;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 180px;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+        }
+        .card.blue { border-top: 5px solid #4A90E2; }
+        .card.orange { border-top: 5px solid #F5A623; }
+        .card.purple { border-top: 5px solid #9B59B6; }
+        .card.green { border-top: 5px solid #2ECC71; }
+        .card.red { border-top: 5px solid #E74C3C; }
+        .card.yellow { border-top: 5px solid #F1C40F; }
+
+        .card h3 {
+            color: #333;
+            margin-top: 0;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+        .card p {
+            font-size: 1em;
+            color: #555;
+            flex-grow: 1; /* Permite que el párrafo ocupe el espacio disponible */
+            margin-bottom: 15px;
+        }
+        .card .action-button {
+            display: inline-block;
+            background-color: #4A90E2;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            margin-top: auto; /* Empuja el botón hacia abajo */
+        }
+        .card .action-button:hover {
+            background-color: #3C7DCF;
+        }
+        .game-rules {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            padding: 30px;
+            margin-top: 30px;
+        }
+        .game-rules h3 {
+            color: #4A90E2;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .game-rules ol {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .game-rules ol li {
+            background-color: #eef4f8;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-left: 5px solid #4A90E2;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+        }
+        .game-rules ol li strong {
+            margin-right: 10px;
+            color: #3C7DCF;
+            font-size: 1.2em;
+        }
+        .board-visual {
+            text-align: center;
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+        .board-visual img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            font-size: 0.9em;
+        }
+        footer a {
+            color: #4A90E2;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+            }
+            header p {
+                font-size: 1em;
+            }
+            nav a {
+                margin: 0 8px;
+                font-size: 0.9em;
+            }
+            h2 {
+                font-size: 2em;
+            }
+            .card {
+                min-height: 160px;
+                padding: 20px;
+            }
+            .game-rules ol li {
+                padding: 12px 15px;
+                font-size: 0.95em;
+            }
+        }
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 2em;
+            }
+            header p {
+                font-size: 0.9em;
+            }
+            nav a {
+                display: block;
+                margin: 5px 0;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>El Laberinto Digital</h1>
+            <p>Un Viaje Interactivo para Entender y Cuidar tu Salud Mental en la Era Digital</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <a href="#como-se-juega">¿Cómo se Juega?</a>
+            <a href="#casillas-preguntas">Preguntas</a>
+            <a href="#casillas-desafios">Desafíos</a>
+            <a href="#casillas-especiales">Especiales</a>
+            <a href="#tablero">El Tablero</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="como-se-juega">
+            <h2>¿Cómo se Juega?</h2>
+            <div class="game-rules">
+                <h3>¡Prepárate para la Aventura!</h3>
+                <p><strong>El Laberinto Digital</strong> es un juego de mesa interactivo diseñado para reflexionar sobre el impacto de las redes sociales y los videojuegos en nuestra salud mental. ¡Es fácil empezar!</p>
+                <ol>
+                    <li><strong>Paso 1: Jugadores y Dado.</strong> Reúne a tus amigos o familia. Necesitarás un dado. ¡Cualquier dado de 6 caras sirve!</li>
+                    <li><strong>Paso 2: Inicio.</strong> Cada jugador elige una ficha (puede ser un objeto pequeño). Todos comienzan en la casilla de inicio (¡imagínate una!).</li>
+                    <li><strong>Paso 3: Tira y Avanza.</strong> Por turnos, cada jugador lanza el dado y avanza el número de casillas indicado.</li>
+                    <li><strong>Paso 4: ¡Acción!</strong> La casilla en la que caigas determinará tu siguiente movimiento o lo que tienes que hacer. ¡Lee bien!</li>
+                    <li><strong>Paso 5: Victoria.</strong> El primer jugador en llegar a la meta (¡otra casilla imaginaria al final del tablero!) gana y demuestra su conciencia sobre el bienestar digital.</li>
+                </ol>
+                <p style="text-align: center; margin-top: 30px; font-style: italic;">¡Recuerda, el objetivo no es solo ganar, sino aprender y reflexionar juntos!</p>
+            </div>
+        </section>
+
+        <section id="casillas-preguntas">
+            <h2>🎲 Casillas de Preguntas (Azules)</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Si caes en una casilla azul, elige una pregunta y respóndela. ¡Demuestra tu conocimiento!</p>
+            <div class="card-grid">
+                <div class="card blue">
+                    <h3>¿Adicción a Redes Sociales?</h3>
+                    <p>¿Qué significa adicción a las redes sociales y cómo puede afectar tu vida diaria?</p>
+                </div>
+                <div class="card blue">
+                    <h3>Videojuegos y Sueño</h3>
+                    <p>¿De qué manera el uso excesivo de videojuegos puede influir en el sueño?</p>
+                </div>
+                <div class="card blue">
+                    <h3>Cyberbullying Explicado</h3>
+                    <p>Explica con tus palabras qué es el cyberbullying y da un ejemplo.</p>
+                </div>
+                <div class="card blue">
+                    <h3>Dopamina y Adicción</h3>
+                    <p>¿Por qué la dopamina juega un papel importante en la adicción a los videojuegos?</p>
+                </div>
+                <div class="card blue">
+                    <h3>Aislamiento Social</h3>
+                    <p>¿Cómo puede el aislamiento social empeorar la salud mental?</p>
+                </div>
+                <div class="card blue">
+                    <h3>Comparación en Redes</h3>
+                    <p>Menciona dos consecuencias de la comparación social en redes.</p>
+                </div>
+                <div class="card blue">
+                    <h3>FOMO (Fear of Missing Out)</h3>
+                    <p>¿Qué significa FOMO y cómo lo has visto en tu entorno?</p>
+                </div>
+                <div class="card blue">
+                    <h3>Baja Autoestima y Redes</h3>
+                    <p>¿Cómo se relaciona la baja autoestima con el uso de redes sociales?</p>
+                </div>
+                <div class="card blue">
+                    <h3>Fatiga Mental</h3>
+                    <p>¿Qué es la fatiga mental y qué actividades pueden ayudar a reducirla?</p>
+                </div>
+                <div class="card blue">
+                    <h3>Pantallas y Problemas de Sueño</h3>
+                    <p>Explica por qué los problemas de sueño están ligados al uso de pantallas.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="casillas-desafios">
+            <h2>🔶 Casillas de Desafíos (Naranjas)</h2>
+            <p style="text-align: center; margin-bottom: 30px;">¡Es hora de la acción! Si caes en una casilla naranja, realiza el desafío propuesto.</p>
+            <div class="card-grid">
+                <div class="card orange">
+                    <h3>¡Sin Internet!</h3>
+                    <p>Actúa cómo te sentirías si te quedaras sin internet por un día.</p>
+                </div>
+                <div class="card orange">
+                    <h3>Obsesión por el Celular</h3>
+                    <p>Haz una mímica mostrando a alguien revisando su celular de manera obsesiva.</p>
+                </div>
+                <div class="card orange">
+                    <h3>Consejo de Autocuidado</h3>
+                    <p>Propón un consejo de autocuidado para mejorar la salud mental.</p>
+                </div>
+                <div class="card orange">
+                    <h3>Mini-Reto: 30 Segundos OFF</h3>
+                    <p>Haz un mini-reto: 30 segundos sin mirar el celular (todos lo cumplen).</p>
+                </div>
+                <div class="card orange">
+                    <h3>Sentir el Cyberbullying</h3>
+                    <p>Representa con gestos cómo se siente alguien que recibe cyberbullying.</p>
+                </div>
+                <div class="card orange">
+                    <h3>Dormir Mejor</h3>
+                    <p>Da un tip para dormir mejor evitando pantallas.</p>
+                </div>
+                <div class="card orange">
+                    <h3>Desconexión Creativa</h3>
+                    <p>Propón una idea creativa para desconectarte un día completo de redes.</p>
+                </div>
+                <div class="card orange">
+                    <h3>Mímica de Estrés</h3>
+                    <p>Haz un gesto o pose que simbolice “estrés” y que los demás lo adivinen.</p>
+                </div>
+                <div class="card orange">
+                    <h3>Frase Motivadora</h3>
+                    <p>Escribe (o di en voz alta) una frase motivadora para alguien con baja autoestima.</p>
+                </div>
+                <div class="card orange">
+                    <h3>El Efecto del Juego Excesivo</h3>
+                    <p>Simula estar jugando videojuegos sin parar y muestra cómo afecta tu cuerpo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="casillas-especiales">
+            <h2>🟪 Casillas Especiales</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Estas casillas pueden cambiar el rumbo del juego, ¡para bien o para mal!</p>
+            <div class="card-grid">
+                <div class="card purple">
+                    <h3>🎁 Premio: ¡Avanza 2!</h3>
+                    <p>Por cuidar tu salud mental, ¡avanzas 2 casillas!</p>
+                </div>
+                <div class="card purple">
+                    <h3>🎁 Premio: ¡Lanza Otra Vez!</h3>
+                    <p>Gana otra oportunidad de lanzar el dado.</p>
+                </div>
+                <div class="card purple">
+                    <h3>🎁 Premio: ¡Protección!</h3>
+                    <p>Elige a otro jugador para que retroceda 1 casilla (tú quedas protegido).</p>
+                </div>
+                <div class="card purple">
+                    <h3>❌ Castigo: ¡Pierdes un Turno!</h3>
+                    <p>Por quedarte despierto hasta tarde con videojuegos, pierdes un turno.</p>
+                </div>
+                <div class="card purple">
+                    <h3>❌ Castigo: ¡Retrocede 3!</h3>
+                    <p>Por exceso de tiempo en redes sociales, retrocede 3 casillas.</p>
+                </div>
+                <div class="card green">
+                    <h3>🟩 +1 Paso Extra</h3>
+                    <p>¡Felicidades! Avanza una casilla extra.</p>
+                </div>
+                <div class="card red">
+                    <h3>🟥 -1 Paso</h3>
+                    <p>¡Ups! Retrocede una casilla.</p>
+                </div>
+                <div class="card yellow">
+                    <h3>🟨 Pierdes Turno</h3>
+                    <p>¡Un respiro! Pierdes un turno completo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tablero">
+            <h2>🎨 Visualiza el Tablero</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Imagina un tablero vibrante con estas casillas distribuidas estratégicamente. Aquí tienes una idea de cómo podría verse.
+            </p>
+            <div class="board-visual">
+                <p>
+                Puedes imaginar un tablero de juego circular o en espiral, con un camino que se abre paso entre diferentes "mundos":
+                </p>
+                <ul>
+                    <li>**Zonas Azules (Preguntas):** Representadas quizás por íconos de cerebro o libros, simbolizando la reflexión.</li>
+                    <li>**Zonas Naranjas (Desafíos):** Con íconos de personas interactuando o realizando actividades, denotando la acción.</li>
+                    <li>**Zonas Moradas (Premios/Castigos):** Con cajas de regalo o señales de "stop".</li>
+                    <li>**Zonas Verdes, Rojas, Amarillas:** Claramente marcadas con flechas y símbolos de "alto".</li>
+                </ul>
+                <p>El arte podría ser caricaturesco y amigable, con elementos digitales integrados de forma sutil para recordar el tema de las redes y videojuegos.</p>
+                </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 El Laberinto Digital. Todos los derechos reservados.</p>
+            <p>Diseñado para fomentar la reflexión y el bienestar en la era digital.</p>
+            <p>¿Preguntas? <a href="mailto:contacto@laberintodigital.com">Contáctanos</a></p>
+        </div>
+    </footer>
+</body>
+</html>
